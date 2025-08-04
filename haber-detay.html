@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haber Detayı - Bataryam Hazır</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="resimler/b5078747-73cb-408b-b309-71ad05f8cc73.png" alt="Bataryam Hazır Logo" style="height:60px;max-width:180px;width:auto;vertical-align:middle;display:block;">
+    </div>
+    <div class="hamburger-menu" id="hamburger-menu" style="display:none;flex-direction:column;gap:5px;cursor:pointer;width:38px;height:38px;justify-content:center;align-items:center;z-index:1002;">
+      <span style="width:28px;height:4px;background:#fff;border-radius:2px;display:block;"></span>
+      <span style="width:28px;height:4px;background:#fff;border-radius:2px;display:block;"></span>
+      <span style="width:28px;height:4px;background:#fff;border-radius:2px;display:block;"></span>
+    </div>
+    <nav id="main-navbar">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="index.html#haberler">Haberler</a>
+      <a href="index.html#bilgiler">Bilgiler</a>
+      <a href="index.html#modeller">Modeller</a>
+      <a href="index.html#saris">Şarj İstasyonları</a>
+      <a href="index.html#hakkimizda">Hakkımızda</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+    </nav>
+  </header>
+
+  <main class="detail-main">
+    <div class="detail-container">
+      <div id="haber-content">
+        <article class="haber-article">
+          <h1 id="haber-title"></h1>
+          <div class="haber-meta">
+            <span id="haber-date"></span> | <span id="haber-author"></span> | <span id="haber-category"></span>
+          </div>
+          <img id="haber-image" style="display:none;max-width:100%;border-radius:12px;margin:24px 0;">
+          <div class="haber-summary" id="haber-summary"></div>
+          <div class="haber-detail" id="haber-detail"></div>
+        </article>
+      </div>
+      <div class="back-btn">
+        <a href="index.html#haberler">← Haberlere Dön</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = window.location.hostname === "localhost" ? "http://localhost:3001/api" : "https://aaw-c886.onrender.com/api";
+    // Haber detay sayfası için dinamik içerik yükleme
+    document.addEventListener('DOMContentLoaded', function() {
+      loadHaberDetail();
+    });
+
+    function getBackendBaseUrl() {
+      if (API_BASE.endsWith('/api')) {
+        return API_BASE.slice(0, -4);
+      }
+      return API_BASE;
+    }
+
+    function loadHaberDetail() {
+      // URL'den haber ID'sini al
+      const urlParams = new URLSearchParams(window.location.search);
+      const haberId = urlParams.get('id');
+      if (!haberId) {
+        showError('Haber ID bulunamadı!');
+        return;
+      }
+      // Backend'den haberi çek
+      fetch(`${API_BASE}/news/${haberId}`)
+        .then(res => {
+          if (!res.ok) throw new Error('Haber bulunamadı!');
+          return res.json();
+        })
+        .then(haber => {
+          if (!haber || !haber.title) throw new Error('Haber verisi eksik!');
+          document.getElementById('haber-title').textContent = haber.title || '-';
+          document.getElementById('haber-summary').textContent = haber.summary || '-';
+          document.getElementById('haber-detail').textContent = haber.content || haber.detail || '-';
+          document.getElementById('haber-date').textContent = haber.date || '-';
+          document.getElementById('haber-author').textContent = haber.author || '-';
+          document.getElementById('haber-category').textContent = haber.category || '-';
+          // Haber resmini yükle
+          const haberImage = document.getElementById('haber-image');
+          let imageUrl = haber.image;
+          if (imageUrl && imageUrl.startsWith('/backend/')) {
+            imageUrl = getBackendBaseUrl() + imageUrl;
+          }
+          if (imageUrl) {
+            haberImage.src = imageUrl;
+            haberImage.style.display = 'block';
+          } else {
+            haberImage.style.display = 'none';
+          }
+          document.title = `${haber.title} - Bataryam Hazır`;
+        })
+        .catch(err => {
+          console.error('Detay fetch hatası:', err);
+          showError(err.message);
+        });
+    }
+    
+    function showError(message) {
+      const container = document.getElementById('haber-content');
+      container.innerHTML = `
+        <div class="error-message">
+          <h2>Hata</h2>
+          <p>${message}</p>
+          <a href="index.html" class="back-btn">Ana Sayfaya Dön</a>
+        </div>
+      `;
+    }
+  </script>
+  <script>
+// Responsive hamburger menu ve overlay scriptleri index.html'den alındı
+function closeMobileMenu() {
+  document.getElementById('main-navbar').classList.remove('navbar-mobile-open');
+  document.body.classList.remove('mobile-menu-open');
+  const overlay = document.getElementById('menu-overlay');
+  if (overlay) overlay.remove();
+}
+document.getElementById('hamburger-menu').addEventListener('click', function(e) {
+  const nav = document.getElementById('main-navbar');
+  nav.classList.toggle('navbar-mobile-open');
+  if (nav.classList.contains('navbar-mobile-open')) {
+    document.body.classList.add('mobile-menu-open');
+    // Overlay ekle
+    if (!document.getElementById('menu-overlay')) {
+      const overlay = document.createElement('div');
+      overlay.id = 'menu-overlay';
+      overlay.style.position = 'fixed';
+      overlay.style.top = '0';
+      overlay.style.left = '0';
+      overlay.style.width = '100vw';
+      overlay.style.height = '100vh';
+      overlay.style.background = 'rgba(0,0,0,0.35)';
+      overlay.style.zIndex = '1001';
+      overlay.onclick = closeMobileMenu;
+      document.body.appendChild(overlay);
+    }
+  } else {
+    closeMobileMenu();
+  }
+  e.stopPropagation();
+});
+window.addEventListener('resize', function() {
+  if (window.innerWidth > 700) closeMobileMenu();
+});
+function updateHamburgerDisplay() {
+  const btn = document.getElementById('hamburger-menu');
+  if (window.innerWidth <= 700) {
+    btn.style.display = 'flex';
+  } else {
+    btn.style.display = 'none';
+    closeMobileMenu();
+  }
+}
+window.addEventListener('resize', updateHamburgerDisplay);
+document.addEventListener('DOMContentLoaded', updateHamburgerDisplay);
+  </script>
+</body>
+</html> 

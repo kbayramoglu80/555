@@ -1,0 +1,117 @@
+[
+  {
+    "id": 1,
+    "title": "sdad",
+    "summary": "xafqwfqefqasds",
+    "content": "Elektrikli araçlar hızla yaygınlaşıyor... Detaylı içerik burada.adsd",
+    "image": "/backend/uploads/1753669234040-361634889.png",
+    "category": "haber",
+    "date": "2024-07-13",
+    "images": [
+      "/backend/uploads/1753545983204-838977157.png",
+      "/backend/uploads/1753618006470-391707502.png",
+      "/backend/uploads/1753666101282-180522191.png"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Şarj sdA<z",
+    "summary": "Türkiye genelinde şarj istasyonları sayısı artıyor...",
+    "content": "Türkissye genelinde şarj istasyonları sayısı artıyor... Detaylı içerik burssada.aass",
+    "image": "/backend/uploads/1753666095864-277372157.png",
+    "category": "haber",
+    "date": "2024-07-13",
+    "images": [
+      "/backend/uploads/1753666095864-277372157.png"
+    ]
+  },
+  {
+    "title": "2025 Mercedes EQS Tanıtıldısds",
+    "summary": "Mercedes-Benz, yeni EQS modeliyle elektrikli lüksü yeniden tanımlıyor.",
+    "content": "2025 Mercedes EQS, gelişmiş batarya teknolojisi ve 800 km menziliyle dikkat çekiyor...",
+    "image": "/backend/uploads/2025-mercedes-benz-eqs-exterior-113-6616f12b6d591.avif",
+    "category": "haber",
+    "date": "2024-07-13",
+    "id": "1752494165356"
+  },
+  {
+    "title": "Hyundai Ioniq 5: 2024 Güncellemesi",
+    "summary": "Hyundai Ioniq 5, yeni donanım ve yazılım güncellemeleriyle geliyor.",
+    "content": "2024 Ioniq 5, daha hızlı şarj ve gelişmiş sürüş asistanları sunuyor...",
+    "image": "/backend/uploads/1753617467582-789310616.png",
+    "category": "haber",
+    "date": "2024-07-13",
+    "id": "1752494897652",
+    "images": [
+      "/backend/uploads/1753617467582-789310616.png"
+    ]
+  },
+  {
+    "title": "Audi e-tron Sportback Türkiye’de",
+    "summary": "Audi’nin elektrikli SUV modeli e-tron Sportback, Türkiye yollarında.",
+    "content": "Audi e-tron Sportback, sportif tasarımı ve 400 km menziliyle öne çıkıyor...adad",
+    "image": "/backend/uploads/1753617618077-684678306.png",
+    "category": "haber",
+    "date": "2024-07-13",
+    "id": "1752494162553",
+    "images": [
+      "/backend/uploads/1753617618077-684678306.png",
+      "/backend/uploads/1753617621623-273134995.png"
+    ]
+  },
+  {
+    "title": "Tesla Model S 2025: Performans Zirvesi",
+    "summary": "Tesla, yeni Model S ile performans ve menzilde sınırları zorluyor.",
+    "content": "2025 Model S, 0-100 km/s hızlanmasını 2 saniyede tamamlıyor...",
+    "image": "/backend/uploads/2025-tesla-model-s-1-672d42e172407.avif",
+    "category": "haber",
+    "date": "2024-07-13",
+    "id": "1752494040126"
+  },
+  {
+    "id": "2000000000001",
+    "title": "BYD Seal U Türkiye’de!",
+    "summary": "BYD Seal U, SUV segmentinde elektrikli konfor sunuyor.",
+    "content": "Seal U, 500 km menzil ve geniş iç hacmiyle aileler için ideal bir elektrikli SUV olarak Türkiye'de satışa sunuldu.",
+    "image": "/backend/uploads/1753617472661-549828612.png",
+    "category": "haber",
+    "date": "2024-07-14",
+    "images": [
+      "/backend/uploads/1753617472661-549828612.png"
+    ]
+  },
+  {
+    "id": "2000000000003",
+    "title": "Peugeot e-208: Kompakt Elektrikli",
+    "summary": "Peugeot e-208, genç ve dinamik tasarımıyla dikkat çekiyor.",
+    "content": "e-208, 340 km menzil ve sportif sürüş deneyimiyle şehirli kullanıcıların ilgisini çekiyor.",
+    "image": "/backend/uploads/BMW_iX_IAA_2021_1X7A0204.jpg",
+    "category": "haber",
+    "date": "2024-07-14"
+  },
+  {
+    "id": "2000000000004",
+    "title": "Opel Astra Electric: Yeni Nesil",
+    "summary": "Opel Astra Electric, yenilikçi teknolojilerle donatıldı.",
+    "content": "Astra Electric, 420 km menzil ve gelişmiş sürüş destek sistemleriyle elektrikli otomobil pazarında öne çıkıyor.",
+    "image": "/backend/uploads/1753617849390-3357281.png",
+    "category": "haber",
+    "date": "2024-07-14",
+    "images": [
+      "/backend/uploads/1753617849390-3357281.png",
+      "/backend/uploads/1753618010669-492656089.png"
+    ]
+  },
+  {
+    "id": "1753618030369",
+    "title": "faaaa",
+    "summary": "aaaaaaa",
+    "content": "aaaaa",
+    "image": "/backend/uploads/1753618030362-454234055.png",
+    "images": [
+      "/backend/uploads/1753618030362-454234055.png"
+    ],
+    "category": "haber",
+    "date": "2025-07-16"
+  }
+]

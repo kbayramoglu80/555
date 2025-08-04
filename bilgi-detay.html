@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilgi Detayı - Bataryam Hazır</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="resimler/b5078747-73cb-408b-b309-71ad05f8cc73.png" alt="Bataryam Hazır Logo" style="height:60px;max-width:180px;width:auto;vertical-align:middle;display:block;">
+    </div>
+    <div class="hamburger-menu" id="hamburger-menu" style="display:none;flex-direction:column;gap:5px;cursor:pointer;width:38px;height:38px;justify-content:center;align-items:center;z-index:1002;">
+      <span style="width:28px;height:4px;background:#fff;border-radius:2px;display:block;"></span>
+      <span style="width:28px;height:4px;background:#fff;border-radius:2px;display:block;"></span>
+      <span style="width:28px;height:4px;background:#fff;border-radius:2px;display:block;"></span>
+    </div>
+    <nav id="main-navbar">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="index.html#haberler">Haberler</a>
+      <a href="index.html#bilgiler">Bilgiler</a>
+      <a href="index.html#modeller">Modeller</a>
+      <a href="index.html#saris">Şarj İstasyonları</a>
+      <a href="index.html#hakkimizda">Hakkımızda</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+    </nav>
+  </header>
+
+  <main class="detail-main">
+    <div class="detail-container">
+      <div id="bilgi-content">
+        <article class="haber-article">
+          <h1 id="bilgi-title"></h1>
+          <div class="haber-meta">
+            <span id="bilgi-category"></span>
+          </div>
+          <div class="haber-summary" id="bilgi-summary"></div>
+          <div class="haber-detail" id="bilgi-detail"></div>
+        </article>
+      </div>
+      <div class="back-btn">
+        <a href="index.html#bilgiler">← Bilgilere Dön</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadBilgiDetail();
+    });
+
+    function loadBilgiDetail() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const konu = urlParams.get('konu');
+      const data = {
+        arac: {
+          title: 'Elektrikli Araç Nedir?',
+          summary: 'Elektrikli araçlar, elektrik motoruyla çalışan ve bataryadan güç alan çevre dostu ulaşım araçlarıdır.',
+          detail: 'Elektrikli araçlar (EV), içten yanmalı motor yerine elektrik motoru kullanır. Bataryaları şarj edilerek çalışır ve egzoz emisyonu üretmezler. Sessiz çalışmaları, düşük bakım maliyetleri ve çevreye olan olumlu etkileriyle öne çıkarlar. Farklı tipleri arasında tam elektrikli (BEV), hibrit (HEV) ve plug-in hibrit (PHEV) araçlar bulunur.',
+          category: 'Genel Bilgi'
+        },
+        sarj: {
+          title: 'Şarj Teknolojileri',
+          summary: 'Elektrikli araçlar AC ve DC olmak üzere iki ana şarj yöntemiyle şarj edilir.',
+          detail: 'Ev tipi prizler ve duvar üniteleri genellikle AC şarj sunar ve daha yavaştır. DC hızlı şarj istasyonları ise bataryayı çok daha kısa sürede doldurabilir. Şarj süresi, batarya kapasitesi ve şarj cihazının gücüne göre değişir. Şarj altyapısı geliştikçe, uzun yolculuklar da kolaylaşmaktadır.',
+          category: 'Teknoloji'
+        },
+        batarya: {
+          title: 'Batarya Ömrü',
+          summary: 'Elektrikli araç bataryalarının ömrü kullanım alışkanlıklarına ve teknolojiye bağlıdır.',
+          detail: 'Modern elektrikli araç bataryaları genellikle 8-10 yıl veya 150.000-300.000 km ömür sunar. Batarya ömrünü uzatmak için aşırı sıcaklıklardan kaçınmak, bataryayı tamamen boşaltmamak ve hızlı şarjı aşırıya kaçmadan kullanmak önemlidir. Lityum-iyon bataryalar yaygın olup, katı hal (solid-state) batarya teknolojileri gelecekte daha uzun ömür ve güvenlik vaat ediyor.',
+          category: 'Teknoloji'
+        },
+        cevre: {
+          title: 'Çevreye Katkısı',
+          summary: 'Elektrikli araçlar, karbon ayak izini azaltmada önemli rol oynar.',
+          detail: 'Elektrikli araçlar, fosil yakıtlı araçlara göre çok daha düşük karbon emisyonu üretir. Yenilenebilir enerjiyle şarj edildiklerinde neredeyse sıfır emisyonlu ulaşım sağlarlar. Ayrıca şehirlerde hava kalitesini artırır, gürültü kirliliğini azaltır ve sürdürülebilir ulaşımın yaygınlaşmasına katkı sunar.',
+          category: 'Çevre'
+        }
+      };
+      if (!konu || !data[konu]) {
+        showError('Geçerli bir bilgi konusu bulunamadı!');
+        return;
+      }
+      const bilgi = data[konu];
+      document.getElementById('bilgi-title').textContent = bilgi.title;
+      document.getElementById('bilgi-summary').textContent = bilgi.summary;
+      document.getElementById('bilgi-detail').textContent = bilgi.detail;
+      document.getElementById('bilgi-category').textContent = bilgi.category;
+      document.title = bilgi.title + ' - Bataryam Hazır';
+    }
+    function showError(message) {
+      const container = document.getElementById('bilgi-content');
+      container.innerHTML = `
+        <div class="error-message">
+          <h2>Hata</h2>
+          <p>${message}</p>
+          <a href="index.html" class="back-btn">Ana Sayfaya Dön</a>
+        </div>
+      `;
+    }
+  </script>
+  <script>
+// Responsive hamburger menu ve overlay scriptleri index.html'den alındı
+function closeMobileMenu() {
+  document.getElementById('main-navbar').classList.remove('navbar-mobile-open');
+  document.body.classList.remove('mobile-menu-open');
+  const overlay = document.getElementById('menu-overlay');
+  if (overlay) overlay.remove();
+}
+document.getElementById('hamburger-menu').addEventListener('click', function(e) {
+  const nav = document.getElementById('main-navbar');
+  nav.classList.toggle('navbar-mobile-open');
+  if (nav.classList.contains('navbar-mobile-open')) {
+    document.body.classList.add('mobile-menu-open');
+    // Overlay ekle
+    if (!document.getElementById('menu-overlay')) {
+      const overlay = document.createElement('div');
+      overlay.id = 'menu-overlay';
+      overlay.style.position = 'fixed';
+      overlay.style.top = '0';
+      overlay.style.left = '0';
+      overlay.style.width = '100vw';
+      overlay.style.height = '100vh';
+      overlay.style.background = 'rgba(0,0,0,0.35)';
+      overlay.style.zIndex = '1001';
+      overlay.onclick = closeMobileMenu;
+      document.body.appendChild(overlay);
+    }
+  } else {
+    closeMobileMenu();
+  }
+  e.stopPropagation();
+});
+window.addEventListener('resize', function() {
+  if (window.innerWidth > 700) closeMobileMenu();
+});
+function updateHamburgerDisplay() {
+  const btn = document.getElementById('hamburger-menu');
+  if (window.innerWidth <= 700) {
+    btn.style.display = 'flex';
+  } else {
+    btn.style.display = 'none';
+    closeMobileMenu();
+  }
+}
+window.addEventListener('resize', updateHamburgerDisplay);
+document.addEventListener('DOMContentLoaded', updateHamburgerDisplay);
+  </script>
+</body>
+</html> 
